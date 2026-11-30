@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jacob Schneiderman</title>
+<meta name="description" content="Jacob Schneiderman is Regional Director at Checkmate Academy, running after-school chess programs in Eugene, Springfield and Portland, and builds custom websites for small businesses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4'%3E%3Crect width='4' height='4' fill='%23e3b23c'/%3E%3Cpath d='M0 0h1v1H0zM2 0h1v1H2zM1 1h1v1H1zM3 1h1v1H3zM0 2h1v1H0zM2 2h1v1H2zM1 3h1v1H1zM3 3h1v1H3z' fill='%231f4d3a'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --ink: #1c2430;
+    --muted: #56606d;
+    --rule: #d9e2dc;
+    --fir: #1f4d3a;
+    --fir-deep: #163a2b;
+    --fir-mid: #2f6b52;
+    --sage: #eaf1ec;
+    --sage-2: #cfded4;
+    --gold: #e3b23c;
+    --gold-soft: #f6e7bf;
+    --paper: #ffffff;
+    --sq-light: #f1f5f2;
+    --sq-dark: #7c9f8b;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Libre Franklin", "Franklin Gothic Book", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  a { color: var(--fir); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+  p { margin: 0 0 1em; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+  .measure { max-width: 36em; }
+
+  /* Top bar */
+  .bar { background: var(--fir-deep); position: sticky; top: 0; z-index: 5; }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+  .bar .home { display: flex; align-items: center; gap: 10px; font-weight: 600; color: #fff; text-decoration: none; white-space: nowrap; }
+  .mark { width: 18px; height: 18px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+  .mark i:nth-child(1), .mark i:nth-child(4) { background: var(--gold); }
+  .mark i:nth-child(2), .mark i:nth-child(3) { background: #fff; }
+  .bar nav { display: flex; gap: 26px; font-size: 15px; }
+  .bar nav a { color: #c9d8cf; text-decoration: none; }
+  .bar nav a:hover { color: #fff; }
+
+  /* Hero */
+  .hero { background: var(--fir); color: #fff; padding: 76px 0 84px; }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 350px; gap: 72px; align-items: center; }
+  .name {
+    font-weight: 800;
+    font-size: clamp(46px, 7.6vw, 88px);
+    line-height: .94;
+    letter-spacing: -0.035em;
+    margin: 0 0 30px;
+  }
+  .name span { display: block; }
+  .name span + span { color: var(--gold); }
+  .lede { font-size: 21px; line-height: 1.5; margin: 0 0 18px; max-width: 29em; }
+  .hero .sub { color: #c9d8cf; margin: 0 0 34px; max-width: 32em; }
+  .now { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 40px; margin: 0; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.22); }
+  .now dt { font-size: 13.5px; color: #a9c2b4; margin-bottom: 2px; }
+  .now dd { margin: 0; font-weight: 500; font-size: 15.5px; line-height: 1.4; }
+
+  /* Puzzle */
+  .puzzle { background: var(--paper); color: var(--ink); padding: 22px 22px 18px; box-shadow: 10px 10px 0 var(--fir-deep); }
+  .pz-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; }
+  .puzzle h2 { font-size: 17px; font-weight: 700; margin: 0; }
+  .pips { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+  .pips li { width: 12px; height: 12px; border: 2px solid var(--fir); }
+  .pips li.on { background: var(--gold); border-color: var(--gold); }
+  .pips li.cur { background: var(--fir); }
+  .pz-actions { display: flex; align-items: center; gap: 18px; min-height: 38px; }
+  .puzzle .next { all: unset; cursor: pointer; background: var(--fir); color: #fff; font-weight: 600; font-size: 14.5px; padding: 8px 16px; }
+  .puzzle .next:hover { background: var(--fir-deep); }
+  .puzzle .next:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .puzzle .next[hidden] { display: none; }
+  .puzzle .hint { font-size: 14px; color: var(--muted); margin: 0 0 14px; }
+  .board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); aspect-ratio: 1; width: 100%; border: 2px solid var(--fir); }
+  .sq {
+    all: unset;
+    position: relative;
+    aspect-ratio: 1; min-width: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: clamp(22px, 3.1vw, 30px);
+    line-height: 1;
+    cursor: pointer;
+    font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", serif;
+  }
+  .sq.l { background: var(--sq-light); }
+  .sq.d { background: var(--sq-dark); }
+  .sq.w { color: #fff; -webkit-text-stroke: 1.2px var(--ink); paint-order: stroke fill; }
+  .sq.b { color: var(--ink); }
+  .sq:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; border-radius: 0; }
+  .sq.sel { box-shadow: inset 0 0 0 4px var(--gold); }
+  .sq.done { background: var(--gold-soft); }
+  .sq.mated { background: var(--gold); }
+  .sq .coord { position: absolute; font-size: 9px; font-family: "Libre Franklin", Arial, sans-serif; color: var(--fir); left: 3px; bottom: 1px; -webkit-text-stroke: 0; }
+  .sq.d .coord { color: var(--sq-light); }
+  .puzzle .status { min-height: 4.4em; margin: 12px 0 6px; font-size: 15px; line-height: 1.45; }
+  .puzzle .status.win { color: var(--fir); font-weight: 600; }
+  .puzzle .reset { all: unset; cursor: pointer; font-size: 14px; color: var(--fir); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Shared section heads */
+  section.block { padding: 96px 0; scroll-margin-top: 58px; }
+  .head { display: grid; grid-template-columns: 1fr 1.15fr; gap: 64px; align-items: end; margin-bottom: 48px; }
+  .head h2 {
+    font-size: clamp(32px, 4.2vw, 44px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    margin: 0;
+  }
+  .head h2::after { content: ""; display: block; width: 56px; height: 5px; background: var(--gold); margin-top: 18px; }
+  .head p { margin: 0; color: var(--muted); font-size: 18px; }
+
+  /* Results */
+  .results { border-top: 2px solid var(--ink); }
+  .result { display: grid; grid-template-columns: 260px 1fr; gap: 0 56px; padding: 34px 0; border-bottom: 1px solid var(--rule); }
+  .fig { white-space: nowrap; font-size: clamp(40px, 5vw, 56px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--fir); }
+  .fig small { white-space: normal; display: block; font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--muted); margin-top: 10px; line-height: 1.4; }
+  .result h3 { font-size: 21px; font-weight: 700; margin: 0 0 8px; line-height: 1.3; }
+  .result p { margin: 0; max-width: 40em; }
+  .result .where { margin-top: 10px; font-size: 14.5px; color: var(--muted); }
+
+  /* Websites */
+  #websites { background: var(--sage); }
+  .web-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 52px 1fr; padding: 0 0 24px; }
+  .steps li::before {
+    content: counter(step);
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--fir); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 15px;
+  }
+  .steps strong { display: block; font-weight: 700; font-size: 17.5px; }
+  .steps span { color: var(--muted); }
+  .web-intro p:last-child { margin-bottom: 0; }
+
+  .offer { margin-top: 56px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 0; background: var(--paper); border-top: 5px solid var(--fir); }
+  .offer > div { padding: 32px 36px; }
+  .offer > div + div { border-left: 1px solid var(--rule); }
+  .offer h3 { font-size: 20px; font-weight: 700; margin: 0 0 10px; }
+  .includes { list-style: none; padding: 0; margin: 4px 0 0; }
+  .includes li { padding: 9px 0 9px 26px; border-top: 1px solid var(--rule); position: relative; }
+  .includes li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 10px; height: 10px; background: var(--gold); }
+  details.code { margin-top: 16px; }
+  details.code summary { cursor: pointer; color: var(--fir); font-weight: 600; }
+  details.code pre {
+    margin: 12px 0 0; padding: 16px; background: var(--ink); color: #e8ecef;
+    font-size: 12.5px; line-height: 1.5; overflow: auto; max-height: 340px;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+  }
+  .btn { display: inline-block; background: var(--fir); color: #fff; text-decoration: none; padding: 11px 20px; font-weight: 600; font-size: 15.5px; margin-top: 8px; }
+  .btn:hover { background: var(--fir-deep); color: #fff; }
+
+  /* About */
+  .about { display: grid; grid-template-columns: 1.35fr 1fr; gap: 72px; }
+  .about .story p { font-size: 17.5px; }
+  .about aside { background: var(--sage); padding: 30px 32px; align-self: start; border-left: 5px solid var(--gold); }
+  .about aside h3 { font-size: 18px; font-weight: 700; margin: 0 0 14px; }
+  .about aside dl { margin: 0; }
+  .about aside dt { font-weight: 600; font-size: 15.5px; }
+  .about aside dd { margin: 0 0 14px; color: var(--muted); font-size: 15.5px; }
+  .about aside dd:last-child { margin-bottom: 0; }
+
+  /* Experience */
+  #experience { padding-top: 0; }
+  .roles { border-top: 2px solid var(--ink); }
+  .role { display: grid; grid-template-columns: 190px 1fr; gap: 0 40px; padding: 24px 0; border-bottom: 1px solid var(--rule); }
+  .when { color: var(--muted); font-size: 15px; padding-top: 3px; }
+  .when .cur { display: inline-block; margin-top: 6px; background: var(--gold-soft); color: #6b5210; font-size: 13px; font-weight: 600; padding: 1px 8px; }
+  .role h3 { font-size: 18.5px; font-weight: 700; margin: 0; line-height: 1.35; }
+  .role .org { color: var(--fir-mid); font-weight: 500; margin: 0 0 6px; }
+  .role .gist { margin: 0; max-width: 44em; }
+  .role details { margin-top: 8px; }
+  .role summary { cursor: pointer; color: var(--fir); font-size: 15px; font-weight: 600; width: max-content; }
+  .role ul { margin: 10px 0 0; padding-left: 1.1em; max-width: 44em; }
+  .role li { margin-bottom: 6px; }
+  .role li::marker { color: var(--gold); }
+  .lower { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 48px; }
+  .lower h3 { font-size: 18px; font-weight: 700; margin: 0 0 12px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+  .lower dl { margin: 0; display: grid; grid-template-columns: 120px 1fr; gap: 10px 20px; }
+  .lower dt { color: var(--muted); font-size: 15px; padding-top: 1px; }
+  .lower dd { margin: 0; }
+  .lower ul { list-style: none; margin: 0; padding: 0; }
+  .lower li { padding: 0 0 10px; }
+  .lower li span { color: var(--muted); font-size: 15px; display: block; }
+
+  /* Contact */
+  .contact { background: var(--ink); color: #fff; padding: 88px 0; }
+  .contact .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: end; }
+  .contact h2 { font-size: clamp(32px, 4.2vw, 44px); font-weight: 800; letter-spacing: -0.025em; margin: 0 0 16px; line-height: 1.08; }
+  .contact p { color: #c4cbd3; margin: 0; max-width: 30em; font-size: 17.5px; }
+  .contact .email { font-size: clamp(22px, 3vw, 30px); font-weight: 700; color: #fff; display: inline-block; margin: 0 0 22px; text-decoration-color: var(--gold); text-decoration-thickness: 3px; text-underline-offset: 6px; word-break: break-all; }
+  .contact .row { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; }
+  .contact .row a { color: #fff; }
+  .copy { all: unset; cursor: pointer; background: var(--gold); color: var(--ink); padding: 10px 18px; font-size: 15px; font-weight: 600; }
+  .copy:hover { background: #f0c556; }
+  .copy:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .contact .loc { color: #9aa4b0; font-size: 15px; }
+
+  footer { background: var(--ink); color: #8792a0; font-size: 14px; border-top: 1px solid #2c3644; }
+  footer .wrap { display: flex; justify-content: space-between; padding-top: 20px; padding-bottom: 28px; flex-wrap: wrap; gap: 8px; }
+  footer p { margin: 0; }
+  footer a { color: #c4cbd3; }
+
+  @media (max-width: 900px) {
+    .hero .wrap, .web-grid, .about, .head, .contact .wrap, .lower { grid-template-columns: 1fr; gap: 40px; }
+    .head { gap: 16px; }
+    .offer { grid-template-columns: 1fr; }
+    .offer > div + div { border-left: 0; border-top: 1px solid var(--rule); }
+    .puzzle { max-width: 380px; }
+    .result { grid-template-columns: 200px 1fr; gap: 0 32px; }
+  }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 20px; }
+    .bar nav { gap: 16px; font-size: 14px; }
+    .bar nav .opt { display: none; }
+    .hero { padding: 48px 0 60px; }
+    .lede { font-size: 18.5px; }
+    .now { grid-template-columns: 1fr; gap: 12px; }
+    section.block { padding: 68px 0; }
+    .result, .role { grid-template-columns: 1fr; }
+    .fig { margin-bottom: 14px; }
+    .offer > div { padding: 26px 22px; }
+    .lower dl { grid-template-columns: 1fr; gap: 2px; }
+    .lower dd { margin-bottom: 10px; }
+    .contact { padding: 64px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="wrap">
+    <a class="home" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Jacob Schneiderman</a>
+    <nav aria-label="Sections">
+      <a class="opt" href="#results">Results</a>
+      <a class="opt" href="#websites">Websites</a>
+      <a class="opt" href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1 class="name"><span>Jacob</span><span>Schneiderman</span></h1>
+      <p class="lede">I lead regional operations for Checkmate Academy's after-school chess programs, and I design and build websites for small businesses.</p>
+      <p class="sub">I studied business at the University of Oregon, with a concentration in sports business and a minor in economics. Over the past year I've brought new schools into Checkmate Academy's programs, grown the UO Chess Club to four times its size, and helped local businesses get more traffic from search.</p>
+      <dl class="now">
+        <div><dt>Currently</dt><dd>Regional Director, Checkmate Academy</dd></div>
+        <div><dt>Studied</dt><dd>Business, University of Oregon</dd></div>
+        <div><dt>Based in</dt><dd>Eugene, Oregon</dd></div>
+      </dl>
+    </div>
+
+    <div class="puzzle" aria-labelledby="pz-title">
+      <div class="pz-top">
+        <h2 id="pz-title">Puzzle 1 of 3</h2>
+        <ol class="pips" id="pips" aria-label="Puzzles solved"><li></li><li></li><li></li></ol>
+      </div>
+      <p class="hint">White to move, mate in one. Click a white piece, then the square to move it to.</p>
+      <div class="board" id="board" role="grid" aria-label="Chess puzzle board"></div>
+      <p class="status" id="status" aria-live="polite"></p>
+      <div class="pz-actions">
+        <button class="next" id="next" type="button" hidden>Next puzzle</button>
+        <button class="reset" id="reset" type="button">Reset the board</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="block" id="results" aria-labelledby="h-results">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="h-results">What I've built so far</h2>
+        <p>The numbers behind the three things I've spent the most time on over the past year.</p>
+      </div>
+
+      <div class="results">
+        <article class="result">
+          <div class="fig">20+<small>partner schools in Eugene, Springfield and Portland</small></div>
+          <div>
+            <h3>Running a regional chess program</h3>
+            <p>At Checkmate Academy I run the expansion and day-to-day operations of after-school chess programs in Eugene, Springfield and Portland. I use market analysis to decide which schools to approach next, hire and train our team of 10 instructors, and work with more than 100 school administrators and district officials on multi-year agreements that keep the programs in place year after year.</p>
+            <p class="where">Regional Director, Checkmate Academy, since October 2025</p>
+          </div>
+        </article>
+
+        <article class="result">
+          <div class="fig">10 &rarr; 40+<small>regular members in one academic year</small></div>
+          <div>
+            <h3>Turning a chess club into a real organization</h3>
+            <p>As president of the University of Oregon Chess Club, I wrote its founding charter, built out its leadership structure, and set up a budgeting and payment system that met the university's financial rules. Attendance quadrupled, and we hosted a UO vs. Oregon State tournament with more than 60 players.</p>
+            <p class="where">President, University of Oregon Chess Club, August 2025 to October 2026</p>
+          </div>
+        </article>
+
+        <article class="result">
+          <div class="fig">~30%<small>average increase in organic search visibility</small></div>
+          <div>
+            <h3>Getting small businesses found online</h3>
+            <p>I build custom websites for small business clients and plan for search from the first page I write. On average, clients have seen their organic search visibility rise by about 30% after launch. More on how I work is in the next section.</p>
+            <p class="where">Independent web designer, since November 2025</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="websites" aria-labelledby="h-web">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="h-web">Websites for small businesses</h2>
+        <p>Custom, hand-coded sites for local businesses that want to look professional and show up when customers search.</p>
+      </div>
+
+      <div class="web-grid">
+        <div class="web-intro measure">
+          <p>A small business shouldn't need an agency retainer to look professional online. It needs a fast site that says clearly what the business does and comes up when someone nearby searches for it.</p>
+          <p>That's what I build. Every site is written by hand in HTML and CSS, so it loads quickly and has nothing on it the business doesn't need. Search optimization is planned from the first page: what each page should rank for, how it's titled and described, and how it's structured for search engines to read.</p>
+          <p>I keep my client list small on purpose. You work with me directly from the first conversation to launch day, and after.</p>
+        </div>
+        <div>
+          <ol class="steps" aria-label="How a project works">
+            <li><div><strong>We talk about the business</strong><span>What you do, who your customers are, and what you want them to do when they land on your site.</span></div></li>
+            <li><div><strong>I plan the pages and the words</strong><span>Site structure, page copy and the search terms each page should rank for, agreed on before any code is written.</span></div></li>
+            <li><div><strong>I build it by hand</strong><span>Clean HTML and CSS that loads fast and works on any phone, tablet or laptop.</span></div></li>
+            <li><div><strong>We launch, then I check the results</strong><span>I get the site live and indexed, then follow how it performs in search so we can adjust.</span></div></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="offer">
+        <div>
+          <h3>This site is a working example</h3>
+          <p>There's no website builder or template behind this page. It's a single HTML file I wrote myself, and the chess puzzle at the top runs on about 110 lines of plain JavaScript. If you're curious, you can read the puzzle's code right here.</p>
+          <details class="code">
+            <summary>Show the puzzle code</summary>
+            <pre id="src"></pre>
+          </details>
+        </div>
+        <div>
+          <h3>Every site includes</h3>
+          <ul class="includes">
+            <li>A design made for your business from scratch</li>
+            <li>Layouts that work on phones, tablets and desktops</li>
+            <li>Search setup on every page: titles, descriptions and structure</li>
+            <li>Direct contact with me from planning through launch</li>
+          </ul>
+          <p style="margin:18px 0 0">I'm glad to walk you through client sites I've built and what changed for each business.</p>
+          <a class="btn" href="#contact">Ask about a website</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="about" aria-labelledby="h-about">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="h-about">About me</h2>
+        <p>Where I come from, and how I ended up working in chess.</p>
+      </div>
+      <div class="about">
+        <div class="story measure">
+          <p>I grew up in Monterey, California. My first job was at the front desk of a family medical practice, where I booked patients, arranged referrals and kept the doctors' schedules running. I was in high school, and it was the first time I saw how much a busy office relies on its front desk.</p>
+          <p>I later spent a summer in guest services at Pebble Beach Resorts, working with guests from around the world during the busiest stretch of the year. That's where I learned to solve problems on the spot and keep my standards up when the pace picked up.</p>
+          <p>I came to the University of Oregon to study business, with a concentration in sports business and a minor in economics. My interest in football and data turned into a side project: an analytics dashboard comparing NFL player performance, built from raw datasets I cleaned and managed myself.</p>
+          <p>Chess has ended up at the center of my career. I took over the UO Chess Club in August 2025, and two months later I started at Checkmate Academy, where I now run after-school programs for kids in Eugene, Springfield and Portland.</p>
+        </div>
+        <aside aria-labelledby="h-aside">
+          <h3 id="h-aside">Outside of work</h3>
+          <dl>
+            <dt>On the water</dt>
+            <dd>Scuba diving and fishing, mostly back home in Monterey.</dd>
+            <dt>Outdoors and travel</dt>
+            <dd>Hiking around Oregon and traveling whenever I get the chance.</dd>
+            <dt>Sports</dt>
+            <dd>Football and basketball, both to play and to break down the numbers.</dd>
+            <dt>Along the way</dt>
+            <dd>Nine years in the Boy Scouts of America, a school-wide chess title in 2020, and a full comeback from two knee surgeries.</dd>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="experience" aria-labelledby="h-exp">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="h-exp">Experience</h2>
+        <p>The short version. Open any role for the details.</p>
+      </div>
+      <div class="roles">
+        <article class="role">
+          <div class="when">Oct 2025 &ndash; present<br><span class="cur">Current</span></div>
+          <div>
+            <h3>Regional Director</h3>
+            <p class="org">Checkmate Academy, Eugene, OR</p>
+            <p class="gist">Lead after-school chess programs at more than 20 partner schools and manage a team of 10 instructors.</p>
+            <details><summary>Details</summary>
+              <ul>
+                <li>Lead regional expansion and daily operations in Eugene, Springfield and Portland, using strategic planning and market analysis to find growth opportunities.</li>
+                <li>Recruit, train and direct a team of 10 instructors, and keep hiring and safety compliance up to standard across every site.</li>
+                <li>Serve as the main contact for 100+ school administrators and district officials, and negotiate multi-year facility and service agreements.</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+
+        <article class="role">
+          <div class="when">Nov 2025 &ndash; present<br><span class="cur">Current</span></div>
+          <div>
+            <h3>Web Designer</h3>
+            <p class="org">JacobSchneidermansWebDesign, Eugene, OR</p>
+            <p class="gist">Design and build custom, search-optimized websites for small business clients.</p>
+            <details><summary>Details</summary>
+              <ul>
+                <li>Build hand-coded HTML/CSS sites with search engine optimization built in, raising clients' organic search visibility about 30% on average.</li>
+                <li>Manage each project from first meeting to launch, matching the technical build to the client's business goals.</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+
+        <article class="role">
+          <div class="when">Aug 2025 &ndash; Oct 2026</div>
+          <div>
+            <h3>President</h3>
+            <p class="org">University of Oregon Chess Club, Eugene, OR</p>
+            <p class="gist">Wrote the club's charter and grew regular attendance from about 10 to more than 40 in one academic year.</p>
+            <details><summary>Details</summary>
+              <ul>
+                <li>Wrote the club's founding charter and organizational framework.</li>
+                <li>Planned and ran the UO vs. Oregon State tournament for 60+ players, from budget to event day.</li>
+                <li>Set up a budgeting and vendor payment system that met university financial reporting standards.</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+
+        <article class="role">
+          <div class="when">Jul 2024 &ndash; Oct 2025</div>
+          <div>
+            <h3>Football Analytics Project</h3>
+            <p class="org">Personal project, Monterey, CA</p>
+            <p class="gist">Built an analytics dashboard to evaluate NFL player performance and visualize game trends.</p>
+            <details><summary>Details</summary>
+              <ul>
+                <li>Built the dashboard in Visual Studio Code to compare player metrics and highlight high-impact trends.</li>
+                <li>Cleaned and managed raw NFL datasets in GitHub, and turned statistical models into clear takeaways.</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+
+        <article class="role">
+          <div class="when">Jun 2023 &ndash; Sep 2023</div>
+          <div>
+            <h3>Guest Services Associate</h3>
+            <p class="org">Pebble Beach Resorts, Pebble Beach, CA</p>
+            <p class="gist">Front desk service for an international clientele during the resort's peak season.</p>
+            <details><summary>Details</summary>
+              <ul>
+                <li>Resolved complex guest issues on the spot to protect long-term guest loyalty.</li>
+                <li>Learned the resort's property management system quickly and kept check-ins efficient during high-volume periods.</li>
+                <li>Handled reservations, payments and time-sensitive requests while keeping service standards high.</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+      </div>
+
+      <div class="lower">
+        <div>
+          <h3>Education and skills</h3>
+          <dl>
+            <dt>Degree</dt>
+            <dd>B.S. in Business, University of Oregon, Lundquist College of Business, 2026. Sports business concentration, economics minor.</dd>
+            <dt>Tools</dt>
+            <dd>Excel, Power BI, SPSS, Visual Studio Code, HTML/CSS, GitHub</dd>
+            <dt>Strengths</dt>
+            <dd>Operations, partnerships, data visualization, search engine optimization (certified)</dd>
+          </dl>
+        </div>
+        <div>
+          <h3>Earlier experience</h3>
+          <ul>
+            <li>Front Desk Receptionist, Dr. Schneiderman Family Practice<span>Feb 2020 &ndash; Aug 2022. Scheduling, referrals and records in Excel and SPSS.</span></li>
+            <li>Youth Flag Football Coach, Next Level Flag Football<span>Jun 2018 &ndash; Jun 2021. Led practices, mentored players and worked with parents.</span></li>
+            <li>Varsity Basketball Manager, Carmel Unified School District<span>Nov 2018 &ndash; Mar 2019. Game film, equipment and event operations.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="h-contact">
+    <div class="wrap">
+      <div>
+        <h2 id="h-contact">Let's talk</h2>
+        <p>Hiring for a role, need a website for your business, or interested in an after-school chess program for your school? Email is the fastest way to reach me.</p>
+      </div>
+      <div>
+        <a class="email" href="mailto:jacob@checkmateacademy.org">jacob@checkmateacademy.org</a>
+        <div class="row">
+          <button class="copy" id="copy" type="button">Copy email address</button>
+          <a href="https://www.linkedin.com/in/jacob-schneiderman-010ab730a">LinkedIn</a>
+          <span class="loc">Eugene, Oregon</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>&copy; 2026 Jacob Schneiderman</p>
+    <p>Designed and coded by hand. <a href="#top">Back to top</a></p>
+  </div>
+</footer>
+
+<script id="puzzle">
+// Three mate-in-one puzzles, solved in order.
+// Each board is stored as rows from rank 8 down to rank 1. Capital letters are white.
+const PUZZLES = [
+  {
+    rows: ["......k.", ".....ppp", "..p.....", "........", "....P...", "..N.....", ".b...PPP", "R.....K."],
+    solution: ["a1", "a8"],
+    win: "Checkmate. Rook to a8 is a back-rank mate: the king is trapped behind its own pawns."
+  },
+  {
+    rows: ["q.....rk", "pp....pp", "........", "......N.", "........", "........", ".....PPP", "..B...K."],
+    solution: ["g5", "f7"],
+    win: "Checkmate. Knight to f7 is a smothered mate: the king is walled in by its own pieces, and a knight check can't be blocked."
+  },
+  {
+    rows: ["r.bqkb.r", "pppp.ppp", "..n..n..", "....p..Q", "..B.P...", "........", "PPPP.PPP", "RNB.K.NR"],
+    solution: ["h5", "f7"],
+    win: "Checkmate. Queen takes f7, protected by the bishop on c4. That's Scholar's mate, one of the first traps every new player learns."
+  }
+];
+const INTRO = [
+  "Chess has shaped a lot of my career, so here are three quick ones before you scroll.",
+  "Puzzle two. Look for the piece that can't be blocked.",
+  "Last one. This position comes up after just three moves in a real game."
+];
+
+const T = "\uFE0E"; // forces text-style glyphs instead of emoji
+const GLYPH = { k:"\u265A", q:"\u265B", r:"\u265C", b:"\u265D", n:"\u265E", p:"\u265F" };
+const NAME = { k:"king", q:"queen", r:"rook", b:"bishop", n:"knight", p:"pawn" };
+const FILES = "abcdefgh";
+
+const boardEl = document.getElementById("board");
+const statusEl = document.getElementById("status");
+const titleEl = document.getElementById("pz-title");
+const nextBtn = document.getElementById("next");
+const pips = document.querySelectorAll("#pips li");
+let index = 0, grid, selected, solved, lastMove;
+
+const sqName = (r, c) => FILES[c] + (8 - r);
+const isWhite = p => p && p === p.toUpperCase();
+
+function load(i) {
+  index = i;
+  grid = PUZZLES[i].rows.map(row => row.split("").map(ch => (ch === "." ? null : ch)));
+  selected = null;
+  solved = false;
+  lastMove = [];
+  titleEl.textContent = "Puzzle " + (i + 1) + " of " + PUZZLES.length;
+  statusEl.textContent = INTRO[i];
+  statusEl.classList.remove("win");
+  nextBtn.hidden = true;
+  pips.forEach((pip, n) => {
+    pip.className = n < i ? "on" : n === i ? "cur" : "";
+  });
+  draw();
+}
+
+function draw() {
+  boardEl.innerHTML = "";
+  for (let r = 0; r < 8; r++) {
+    for (let c = 0; c < 8; c++) {
+      const p = grid[r][c];
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "sq " + ((r + c) % 2 ? "d" : "l") + (p ? (isWhite(p) ? " w" : " b") : "");
+      b.textContent = p ? GLYPH[p.toLowerCase()] + T : "";
+      b.setAttribute("aria-label", sqName(r, c) + (p ? ", " + (isWhite(p) ? "white " : "black ") + NAME[p.toLowerCase()] : ""));
+      if (c === 0 || r === 7) {
+        const k = document.createElement("span");
+        k.className = "coord";
+        k.setAttribute("aria-hidden", "true");
+        k.textContent = c === 0 ? 8 - r : FILES[c];
+        b.appendChild(k);
+      }
+      if (selected && selected.r === r && selected.c === c) b.classList.add("sel");
+      if (lastMove.includes(sqName(r, c))) b.classList.add("done");
+      if (solved && p === "k") b.classList.add("mated");
+      b.addEventListener("click", () => tap(r, c));
+      boardEl.appendChild(b);
+    }
+  }
+}
+
+function tap(r, c) {
+  if (solved) return;
+  const p = grid[r][c];
+  if (isWhite(p)) { selected = { r, c }; draw(); boardEl.children[r * 8 + c].focus(); return; }
+  if (!selected) { statusEl.textContent = "Pick one of the white pieces first."; return; }
+
+  const from = sqName(selected.r, selected.c), to = sqName(r, c);
+  const [goalFrom, goalTo] = PUZZLES[index].solution;
+  if (from === goalFrom && to === goalTo) {
+    grid[r][c] = grid[selected.r][selected.c];
+    grid[selected.r][selected.c] = null;
+    lastMove = [from, to];
+    selected = null;
+    solved = true;
+    pips[index].className = "on";
+    draw();
+    const last = index === PUZZLES.length - 1;
+    statusEl.textContent = PUZZLES[index].win + (last ? " That's all three, thanks for playing." : "");
+    statusEl.classList.add("win");
+    nextBtn.textContent = last ? "Play again" : "Next puzzle";
+    nextBtn.hidden = false;
+    nextBtn.focus();
+  } else {
+    statusEl.textContent = "Not quite. Look at the black king and which squares it has left.";
+    selected = null;
+    draw();
+  }
+}
+
+nextBtn.addEventListener("click", () => load(index === PUZZLES.length - 1 ? 0 : index + 1));
+document.getElementById("reset").addEventListener("click", () => load(index));
+load(0);
+</script>
+
+<script>
+// Show the puzzle's own source in the "Show the puzzle code" panel.
+document.getElementById("src").textContent = document.getElementById("puzzle").textContent.trim();
+
+// Copy email button
+document.getElementById("copy").addEventListener("click", async (e) => {
+  const btn = e.currentTarget;
+  try {
+    await navigator.clipboard.writeText("jacob@checkmateacademy.org");
+    btn.textContent = "Copied";
+  } catch {
+    btn.textContent = "Couldn't copy. Use the address above.";
+  }
+  setTimeout(() => { btn.textContent = "Copy email address"; }, 2500);
+});
+</script>
+</body>
+</html>
